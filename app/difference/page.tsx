@@ -63,12 +63,12 @@ export default function DifferencePage() {
 
         {/* Ambient coral glow */}
         <div className="pointer-events-none absolute right-0 top-0 h-[55vh] w-[45vw] opacity-15"
-          style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(249,92,75,0.6) 0%, transparent 65%)', filter: 'blur(40px)' }} />
+          style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(10,124,121,0.6) 0%, transparent 65%)', filter: 'blur(40px)' }} />
         <div className="pointer-events-none absolute left-0 bottom-0 h-[40vh] w-[35vw] opacity-10"
-          style={{ background: 'radial-gradient(ellipse at 0% 100%, rgba(249,92,75,0.5) 0%, transparent 65%)', filter: 'blur(40px)' }} />
+          style={{ background: 'radial-gradient(ellipse at 0% 100%, rgba(10,124,121,0.5) 0%, transparent 65%)', filter: 'blur(40px)' }} />
 
         <div data-fade className="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ borderColor: 'rgba(249,92,75,0.3)', color: 'var(--color-coral)', backgroundColor: 'rgba(249,92,75,0.06)' }}>
+          style={{ borderColor: 'rgba(10,124,121,0.3)', color: 'var(--color-coral)', backgroundColor: 'rgba(10,124,121,0.06)' }}>
           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--color-coral)' }} />
           What makes us different
         </div>
@@ -98,7 +98,7 @@ export default function DifferencePage() {
       </section>
 
       {/* ── MARQUEE ── */}
-      <div className="overflow-hidden border-y py-5" style={{ borderColor: 'rgba(249,92,75,0.4)', backgroundColor: 'var(--color-coral)' }}>
+      <div className="overflow-hidden border-y py-5" style={{ borderColor: 'rgba(10,124,121,0.4)', backgroundColor: 'var(--color-coral)' }}>
         <div className="marquee-inner flex gap-10 whitespace-nowrap" style={{ width: '200%' }}>
           {[...Array(2)].map((_, r) =>
             ['Skill', '★', 'Solution', '★', 'Scale', '★', 'Craft', '★', 'Clarity', '★', 'Results', '★'].map((w, i) => (
@@ -176,13 +176,13 @@ export default function DifferencePage() {
           <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden p-12 md:p-20"
             style={{ backgroundColor: '#000000' }}>
             <div className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(249,92,75,0.22) 0%, transparent 65%)' }} />
+              style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(10,124,121,0.22) 0%, transparent 65%)' }} />
             <div className="relative z-10 text-center">
               <p className="font-serif leading-none" style={{ fontSize: '5rem', color: 'var(--color-coral)', lineHeight: 1 }}>&ldquo;</p>
               <p className="mt-4 max-w-sm font-serif text-2xl italic leading-snug md:text-3xl" style={{ color: 'var(--color-paper)' }}>
                 We treat your product like it's ours. How we build it reflects who we are.
               </p>
-              <p className="mt-5 text-xs font-bold uppercase tracking-[0.35em]" style={{ color: 'rgba(249,92,75,0.7)' }}>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.35em]" style={{ color: 'rgba(10,124,121,0.7)' }}>
                 — NexaTech Networks
               </p>
             </div>

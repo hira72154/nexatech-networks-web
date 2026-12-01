@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
@@ -46,21 +47,32 @@ export function Services() {
   useEffect(() => {
     const el = section.current
     if (!el) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
     if (reduced) return
+
     gsap.registerPlugin(ScrollTrigger)
 
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray<HTMLElement>('[data-panel]')
+
       panels.forEach((_, i) => {
         ScrollTrigger.create({
           trigger: el,
-          start: () => `top+=${(i / panels.length) * el.offsetHeight - window.innerHeight / 2} center`,
-          end: () => `top+=${((i + 1) / panels.length) * el.offsetHeight - window.innerHeight / 2} center`,
-          onToggle: (self) => self.isActive && setActive(i),
+          start: () =>
+            `top+=${(i / panels.length) * el.offsetHeight - window.innerHeight / 2} center`,
+          end: () =>
+            `top+=${((i + 1) / panels.length) * el.offsetHeight - window.innerHeight / 2} center`,
+          onToggle: (self) => {
+            if (self.isActive) setActive(i)
+          },
         })
       })
     }, el)
+
     return () => ctx.revert()
   }, [])
 
@@ -68,30 +80,32 @@ export function Services() {
     <section
       id="services"
       ref={section}
-      className="relative"
-      style={{ backgroundColor: 'var(--color-stone)' }}
+      className="relative overflow-hidden bg-[#F1FAFA]"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-24 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-32">
-        {/* sticky left column */}
+      {/* Subtle background decoration */}
+      <div className="pointer-events-none absolute -right-48 top-20 h-[450px] w-[450px] rounded-full bg-[#36CBC8]/10 blur-[120px]" />
+
+      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-[#D5F1F0]/70 blur-[100px]" />
+
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-24 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-32">
+
+        {/* Sticky left column */}
         <div className="md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center">
-          <p
-            className="text-xs font-medium tracking-[0.4em] uppercase"
-            style={{ color: 'var(--color-coral)' }}
-          >
+
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#0A7C79]">
+            <span className="h-px w-9 bg-[#36CBC8]" />
             What We Do
           </p>
-          <h2
-            className="mt-5 font-sans text-4xl leading-tight font-light md:text-5xl"
-            style={{ color: 'var(--color-black)' }}
-          >
+
+          <h2 className="mt-6 font-sans text-4xl font-semibold leading-[1.12] tracking-tight text-[#07262B] md:text-5xl lg:text-6xl">
             Five disciplines,
             <br />
-            <span className="font-serif italic" style={{ color: 'var(--color-coral)' }}>one standard.</span>
+            <span className="font-serif font-normal italic text-[#0A7C79]">
+              one standard.
+            </span>
           </h2>
-          <p
-            className="mt-6 max-w-md text-base leading-relaxed"
-            style={{ color: 'var(--color-muted)' }}
-          >
+
+          <p className="mt-6 max-w-md text-base leading-8 text-[#45666A]">
             We bring specialised craft to every layer of your product — and we
             hold all of it to the same bar: skill.
           </p>
@@ -99,70 +113,78 @@ export function Services() {
           <div className="mt-8">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-black/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all hover:bg-black hover:text-white"
-              style={{ color: 'var(--color-black)' }}
+              className="group inline-flex items-center gap-3 rounded-full bg-[#07262B] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#0A7C79] hover:shadow-[0_10px_30px_rgba(10,124,121,0.18)]"
             >
-              Explore All Services <ArrowRight className="h-3.5 w-3.5" />
+              Explore All Services
+
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <div className="mt-10 hidden gap-1.5 md:flex">
+          {/* Active progress indicator */}
+          <div className="mt-12 hidden gap-2 md:flex">
             {services.map((s, i) => (
               <span
                 key={s.n}
                 className="h-1 flex-1 rounded-full transition-all duration-500"
                 style={{
                   backgroundColor:
-                    i === active
-                      ? 'var(--color-coral)'
-                      : 'color-mix(in oklab, #000000 15%, transparent)',
+                    i === active ? '#36CBC8' : 'rgba(7,38,43,0.12)',
                 }}
               />
             ))}
           </div>
+
+          <p className="mt-4 hidden text-[10px] font-medium uppercase tracking-[0.2em] text-[#789497] md:block">
+            {String(active + 1).padStart(2, '0')} / 05 — Our Expertise
+          </p>
         </div>
 
-        {/* right column list */}
+        {/* Right column services */}
         <div className="flex flex-col">
           {services.map((s, i) => (
             <div
               key={s.n}
               data-panel
-              className="border-t py-8 transition-opacity duration-500 md:py-12"
+              className="group border-t border-[#07262B]/15 py-9 transition-all duration-500 md:py-12"
               style={{
-                borderColor: 'color-mix(in oklab, #000000 12%, transparent)',
-                opacity: i === active ? 1 : 0.4,
+                opacity: active === i ? 1 : 0.55,
               }}
             >
-              <div className="flex items-baseline gap-4">
+              {/* Number and title */}
+              <div className="flex items-center gap-5">
+
                 <span
-                  className="font-sans text-sm tabular-nums"
-                  style={{ color: 'var(--color-coral)' }}
+                  className="font-mono text-sm font-medium tabular-nums transition-colors duration-300"
+                  style={{
+                    color: active === i ? '#0A7C79' : '#789497',
+                  }}
                 >
                   {s.n}
                 </span>
+
                 <h3
-                  className="font-sans text-3xl font-light md:text-4xl"
-                  style={{ color: 'var(--color-black)' }}
+                  className="text-3xl font-semibold tracking-tight text-[#07262B] transition-all duration-300 group-hover:translate-x-2 group-hover:text-[#0A7C79] md:text-4xl"
                 >
                   {s.title}
                 </h3>
+
+                <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#0A7C79]/20 text-[#0A7C79] transition-all duration-300 group-hover:border-[#36CBC8] group-hover:bg-[#36CBC8] group-hover:text-[#07262B]">
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-45" />
+                </span>
               </div>
-              <p
-                className="mt-4 max-w-lg pl-9 text-base leading-relaxed"
-                style={{ color: 'var(--color-muted)' }}
-              >
+
+              {/* Description */}
+              <p className="mt-5 max-w-lg pl-10 text-sm leading-7 text-[#45666A] md:text-base">
                 {s.desc}
               </p>
-              <div className="mt-5 flex flex-wrap gap-2 pl-9">
+
+              {/* Service tags */}
+              <div className="mt-6 flex flex-wrap gap-2 pl-10">
                 {s.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border px-3 py-1 text-xs"
-                    style={{
-                      borderColor: 'color-mix(in oklab, #000000 18%, transparent)',
-                      color: 'var(--color-muted)',
-                    }}
+                    className="rounded-full border border-[#0A7C79]/20 bg-white/60 px-4 py-2 text-[11px] font-medium text-[#45666A] transition-all duration-300 hover:border-[#36CBC8] hover:bg-[#D5F1F0] hover:text-[#07262B]"
                   >
                     {t}
                   </span>
@@ -170,6 +192,8 @@ export function Services() {
               </div>
             </div>
           ))}
+
+          <div className="border-t border-[#07262B]/15" />
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ const cards = [
     body: 'NexaTech Networks was founded on a single conviction — skill is the only shortcut that actually works. Every product we ship carries that conviction from the first wireframe to the final deployment. We don\'t build demos. We build systems.',
     bg: '#000000',
     textColor: '#F6F4F1',
-    accentColor: '#F95C4B',
+    accentColor: '#0A7C79',
     muted: 'rgba(246,244,241,0.55)',
   },
   {
@@ -23,7 +23,7 @@ const cards = [
     tag: 'Our Standard',
     title: 'Good enough is never good enough.',
     body: 'We hold ourselves to a bar that moves with the times but never drops. Every decision — from architecture to the radius of a button — is made with intention. We ship products that are fast, accessible, beautiful, and built to last.',
-    bg: '#F95C4B',
+    bg: '#0A7C79',
     textColor: '#000000',
     accentColor: '#ffffff',
     muted: 'rgba(0,0,0,0.6)',
@@ -35,7 +35,7 @@ const cards = [
     body: 'Every person on our team owns a domain deeply. Design. Engineering. AI. Cloud. When your project needs all four simultaneously, we bring actual experts — not one person wearing five hats and calling it a team.',
     bg: '#E4DED2',
     textColor: '#000000',
-    accentColor: '#F95C4B',
+    accentColor: '#0A7C79',
     muted: 'rgba(0,0,0,0.55)',
   },
   {
@@ -45,7 +45,7 @@ const cards = [
     body: 'We measure success by your results, not by hours billed. If you win, we win. That alignment is baked into every engagement — and it shows in the quality of everything we produce together.',
     bg: '#000000',
     textColor: '#F6F4F1',
-    accentColor: '#F95C4B',
+    accentColor: '#0A7C79',
     muted: 'rgba(246,244,241,0.55)',
   },
   {
@@ -53,7 +53,7 @@ const cards = [
     tag: 'Our Vision',
     title: 'Built for what\'s next.',
     body: 'We look five steps ahead so you don\'t have to. We build infrastructure that scales, interfaces that age well, and AI that is ready for the models of tomorrow. Everything we ship is engineered to compound in value over time.',
-    bg: '#F95C4B',
+    bg: '#0A7C79',
     textColor: '#000000',
     accentColor: '#ffffff',
     muted: 'rgba(0,0,0,0.6)',
@@ -166,12 +166,12 @@ export default function MissionPage() {
 
         {/* Ambient coral glow */}
         <div className="pointer-events-none absolute right-0 top-0 h-[55vh] w-[45vw] opacity-15"
-          style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(249,92,75,0.6) 0%, transparent 65%)', filter: 'blur(40px)' }} />
+          style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(10,124,121,0.6) 0%, transparent 65%)', filter: 'blur(40px)' }} />
         <div className="pointer-events-none absolute left-0 bottom-0 h-[40vh] w-[35vw] opacity-10"
-          style={{ background: 'radial-gradient(ellipse at 0% 100%, rgba(249,92,75,0.5) 0%, transparent 65%)', filter: 'blur(40px)' }} />
+          style={{ background: 'radial-gradient(ellipse at 0% 100%, rgba(10,124,121,0.5) 0%, transparent 65%)', filter: 'blur(40px)' }} />
 
         <div data-fade className="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ borderColor: 'rgba(249,92,75,0.3)', color: 'var(--color-coral)', backgroundColor: 'rgba(249,92,75,0.06)' }}>
+          style={{ borderColor: 'rgba(10,124,121,0.3)', color: 'var(--color-coral)', backgroundColor: 'rgba(10,124,121,0.06)' }}>
           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--color-coral)' }} />
           Mission Statement
         </div>
@@ -247,7 +247,7 @@ export default function MissionPage() {
       <section className="relative overflow-hidden py-24 md:py-32" style={{ backgroundColor: '#000000' }}>
         {/* Ambient coral glow */}
         <div className="pointer-events-none absolute left-0 top-0 h-full w-[50%] opacity-20"
-          style={{ background: 'radial-gradient(ellipse at 0% 50%, rgba(249,92,75,0.55) 0%, transparent 65%)' }} />
+          style={{ background: 'radial-gradient(ellipse at 0% 50%, rgba(10,124,121,0.55) 0%, transparent 65%)' }} />
 
         {/* Header */}
         <div className="relative z-10 mb-12 flex items-end justify-between px-7 md:px-12">
@@ -265,12 +265,12 @@ export default function MissionPage() {
               {String(active + 1).padStart(2, '0')} / {String(TOTAL).padStart(2, '0')}
             </span>
             <button onClick={() => goTo(active - 1)} disabled={active === 0}
-              className="flex h-12 w-12 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#F95C4B] hover:text-[#F95C4B]"
+              className="flex h-12 w-12 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#0A7C79] hover:text-[#0A7C79]"
               style={{ borderColor: 'rgba(255,255,255,0.2)', color: '#ffffff' }}>
               <ChevronLeft className="h-5 w-5" />
             </button>
             <button onClick={() => goTo(active + 1)} disabled={active === TOTAL - 1}
-              className="flex h-12 w-12 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#F95C4B] hover:text-[#F95C4B]"
+              className="flex h-12 w-12 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#0A7C79] hover:text-[#0A7C79]"
               style={{ borderColor: 'rgba(255,255,255,0.2)', color: '#ffffff' }}>
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -311,7 +311,7 @@ export default function MissionPage() {
                 {/* Glow on dark cards */}
                 {c.bg === '#000000' && (
                   <div className="pointer-events-none absolute inset-0"
-                    style={{ background: 'radial-gradient(ellipse at 30% 30%, rgba(249,92,75,0.18) 0%, transparent 65%)' }} />
+                    style={{ background: 'radial-gradient(ellipse at 30% 30%, rgba(10,124,121,0.18) 0%, transparent 65%)' }} />
                 )}
 
                 {/* Content */}
@@ -404,7 +404,7 @@ export default function MissionPage() {
           <div className="belief-right relative flex min-h-[440px] items-center justify-center overflow-hidden lg:min-h-0"
             style={{ backgroundColor: '#000000' }}>
             <div className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse at 40% 50%, rgba(249,92,75,0.22) 0%, transparent 65%)' }} />
+              style={{ background: 'radial-gradient(ellipse at 40% 50%, rgba(10,124,121,0.22) 0%, transparent 65%)' }} />
             <div className="relative z-10 flex flex-col items-center gap-5 p-12 text-center">
               <p className="font-serif leading-none" style={{ fontSize: '6rem', color: 'var(--color-coral)', lineHeight: 1 }}>
                 &ldquo;
@@ -414,7 +414,7 @@ export default function MissionPage() {
                 We build things that outlast the trend that inspired them.
               </p>
               <p className="mt-2 text-xs font-bold uppercase tracking-[0.35em]"
-                style={{ color: 'rgba(249,92,75,0.7)' }}>
+                style={{ color: 'rgba(10,124,121,0.7)' }}>
                 — NexaTech Networks
               </p>
             </div>

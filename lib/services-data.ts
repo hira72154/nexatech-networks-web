@@ -38,7 +38,7 @@ export const servicesData: ServiceData[] = [
     desc: 'From interfaces to identity, we design experiences that look professional and convert visitors into customers.',
     bg: '#000000',
     text: '#F6F4F1',
-    accent: '#F95C4B',
+    accent: '#0A7C79',
     muted: 'rgba(246,244,241,0.65)',
     tags: ['UI/UX Design', 'Branding', 'Graphic Design', 'Motion & 3D', 'Design Systems'],
     subCards: [
@@ -111,7 +111,7 @@ export const servicesData: ServiceData[] = [
     short: 'Full-Stack & Mobile',
     tagline: 'Custom-built, scalable software — from your first user to your millionth.',
     desc: 'Full-stack web and mobile development, built with production-grade architecture, not templates.',
-    bg: '#F95C4B',
+    bg: '#0A7C79',
     text: '#000000',
     accent: '#000000',
     muted: 'rgba(0,0,0,0.7)',
@@ -175,7 +175,7 @@ export const servicesData: ServiceData[] = [
     desc: 'From dashboards to custom deep learning models to autonomous AI agents, we build production AI systems, backed by hands-on ML research and engineering experience.',
     bg: '#E4DED2',
     text: '#000000',
-    accent: '#F95C4B',
+    accent: '#0A7C79',
     muted: 'rgba(0,0,0,0.65)',
     tags: ['Deep Learning', 'RAG Pipelines', 'AI Agents', 'LLMs', 'Computer Vision'],
     subCards: [
@@ -256,7 +256,7 @@ export const servicesData: ServiceData[] = [
     desc: 'We set up, secure, and automate the cloud infrastructure your product runs on.',
     bg: '#000000',
     text: '#F6F4F1',
-    accent: '#F95C4B',
+    accent: '#0A7C79',
     muted: 'rgba(246,244,241,0.65)',
     tags: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'CI/CD Pipelines'],
     subCards: [
@@ -315,7 +315,7 @@ export const servicesData: ServiceData[] = [
     short: 'SEO, Content & PPC',
     tagline: 'Get found, get traffic, get customers.',
     desc: 'Search visibility, content, and paid campaigns that bring the right people to your product.',
-    bg: '#F95C4B',
+    bg: '#0A7C79',
     text: '#000000',
     accent: '#000000',
     muted: 'rgba(0,0,0,0.7)',
@@ -375,7 +375,7 @@ export const servicesData: ServiceData[] = [
     desc: 'Shopify and WordPress builds, customized and integrated with the tools your store actually needs.',
     bg: '#E4DED2',
     text: '#000000',
-    accent: '#F95C4B',
+    accent: '#0A7C79',
     muted: 'rgba(0,0,0,0.65)',
     tags: ['Shopify Custom', 'WooCommerce', 'Payment Integrations', 'AI Personalization'],
     subCards: [
@@ -433,7 +433,7 @@ export const servicesData: ServiceData[] = [
     desc: 'We build multi-step AI agents and automated workflows that handle complex tasks, generate content, and integrate directly with your existing operations.',
     bg: '#000000',
     text: '#F6F4F1',
-    accent: '#F95C4B',
+    accent: '#0A7C79',
     muted: 'rgba(246,244,241,0.65)',
     tags: ['AI Agents', 'RAG Systems', 'Workflow Automation', 'LLMs', 'Chatbots'],
     subCards: [

@@ -120,12 +120,12 @@ export default function ServicesPage() {
 
         {/* Ambient coral glow */}
         <div className="pointer-events-none absolute right-0 top-0 h-[55vh] w-[45vw] opacity-15"
-          style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(249,92,75,0.6) 0%, transparent 65%)', filter: 'blur(40px)' }} />
+          style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(10,124,121,0.6) 0%, transparent 65%)', filter: 'blur(40px)' }} />
         <div className="pointer-events-none absolute left-0 bottom-0 h-[40vh] w-[35vw] opacity-10"
-          style={{ background: 'radial-gradient(ellipse at 0% 100%, rgba(249,92,75,0.5) 0%, transparent 65%)', filter: 'blur(40px)' }} />
+          style={{ background: 'radial-gradient(ellipse at 0% 100%, rgba(10,124,121,0.5) 0%, transparent 65%)', filter: 'blur(40px)' }} />
 
         <div data-fade className="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ borderColor: 'rgba(249,92,75,0.3)', color: 'var(--color-coral)', backgroundColor: 'rgba(249,92,75,0.06)' }}>
+          style={{ borderColor: 'rgba(10,124,121,0.3)', color: 'var(--color-coral)', backgroundColor: 'rgba(10,124,121,0.06)' }}>
           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--color-coral)' }} />
           Services &amp; Capabilities
         </div>
@@ -174,7 +174,7 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden py-14 md:py-20 flex flex-col justify-center" style={{ backgroundColor: '#000000', minHeight: '85vh' }}>
         {/* Ambient glow */}
         <div className="pointer-events-none absolute left-0 top-0 h-full w-[40%] opacity-20"
-          style={{ background: 'radial-gradient(ellipse at 0% 50%, rgba(249,92,75,0.55) 0%, transparent 65%)' }} />
+          style={{ background: 'radial-gradient(ellipse at 0% 50%, rgba(10,124,121,0.55) 0%, transparent 65%)' }} />
 
         {/* Header */}
         <div className="relative z-10 mb-8 flex items-end justify-between px-7 md:px-12">
@@ -193,12 +193,12 @@ export default function ServicesPage() {
             </span>
             <div className="flex gap-3">
               <button onClick={() => goTo(active - 1)} disabled={active === 0}
-                className="flex h-11 w-11 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#F95C4B] hover:text-[#F95C4B]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#0A7C79] hover:text-[#0A7C79]"
                 style={{ borderColor: 'rgba(255,255,255,0.2)', color: '#ffffff' }}>
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button onClick={() => goTo(active + 1)} disabled={active === TOTAL - 1}
-                className="flex h-11 w-11 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#F95C4B] hover:text-[#F95C4B]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border transition-all disabled:opacity-20 hover:border-[#0A7C79] hover:text-[#0A7C79]"
                 style={{ borderColor: 'rgba(255,255,255,0.2)', color: '#ffffff' }}>
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -241,7 +241,7 @@ export default function ServicesPage() {
                 {/* Coral glow on black cards */}
                 {s.bg === '#000000' && (
                   <div className="pointer-events-none absolute inset-0"
-                    style={{ background: 'radial-gradient(ellipse at 25% 25%, rgba(249,92,75,0.2) 0%, transparent 60%)' }} />
+                    style={{ background: 'radial-gradient(ellipse at 25% 25%, rgba(10,124,121,0.2) 0%, transparent 60%)' }} />
                 )}
 
                 {/* Content */}
@@ -359,7 +359,7 @@ export default function ServicesPage() {
                       style={{
                         backgroundColor: i === activeProcess ? 'var(--color-coral)' : 'var(--color-paper)',
                         border: `2px solid ${i === activeProcess ? 'var(--color-coral)' : 'rgba(0,0,0,0.15)'}`,
-                        boxShadow: i === activeProcess ? '0 0 0 6px rgba(249,92,75,0.12)' : 'none',
+                        boxShadow: i === activeProcess ? '0 0 0 6px rgba(10,124,121,0.12)' : 'none',
                       }}
                     >
                       <span className="font-mono text-xs font-bold"
@@ -387,7 +387,7 @@ export default function ServicesPage() {
                       <div className="mt-4 flex flex-wrap gap-2">
                         {p.detail.split(' · ').map(d => (
                           <span key={d} className="rounded-full px-3 py-1 text-xs font-medium"
-                            style={{ backgroundColor: 'rgba(249,92,75,0.1)', color: 'var(--color-coral)' }}>
+                            style={{ backgroundColor: 'rgba(10,124,121,0.1)', color: 'var(--color-coral)' }}>
                             {d}
                           </span>
                         ))}

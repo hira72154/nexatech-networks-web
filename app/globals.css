@@ -1,66 +1,134 @@
-@import 'tailwindcss';
+
+@import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
 
-/* ------------------------------------------------------------------ */
-/*  NexaTech Networks — Design tokens                                        */
-/* ------------------------------------------------------------------ */
+/* ==========================================
+   NEXATECH NETWORKS
+   PREMIUM BRAND DESIGN SYSTEM
+   ========================================== */
+
 @theme inline {
-  --font-sans: var(--font-manrope), 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
 
-  /* Core palette */
-  --color-paper: #F6F4F1;
-  --color-stone: #E4DED2;
-  --color-coral: #F95C4B;
-  --color-black: #000000;
+  /* Brand colors */
+  --color-brand: #27C6C2;
+  --color-brand-dark: #087F7B;
+  --color-brand-light: #E5F8F7;
 
-  /* Semantic tokens */
-  --color-background: var(--color-paper);
-  --color-foreground: var(--color-black);
-  --color-surface: var(--color-paper);
-  --color-border: color-mix(in oklab, var(--color-black) 12%, transparent);
-  --color-muted: color-mix(in oklab, var(--color-black) 45%, transparent);
+  /* Neutral colors */
+  --color-mist: #F7FBFB;
+  --color-aqua: #EAF7F6;
+  --color-ink: #172B2D;
+  --color-charcoal: #101B1D;
+  --color-white: #FFFFFF;
+  --color-slate: #647477;
 
-  /* Legacy aliases — kept so any missed token refs still resolve reasonably */
-  --color-accent: var(--color-coral);
-  --color-accent-soft: var(--color-coral);
+  /* Backward compatibility */
+  --color-paper: var(--color-mist);
+  --color-stone: var(--color-aqua);
+  --color-coral: var(--color-brand);
+  --color-black: var(--color-ink);
 
+  /* Semantic colors */
+  --color-background: var(--color-mist);
+  --color-foreground: var(--color-ink);
+  --color-surface: var(--color-white);
+  --color-border: #E2ECEB;
+  --color-muted: #718082;
+  --color-accent: var(--color-brand);
+  --color-accent-soft: var(--color-brand-light);
+
+  /* Radius */
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
 }
 
 :root {
   color-scheme: light;
+
+  --mist: #F7FBFB;
+  --aqua: #EAF7F6;
+  --teal: #27C6C2;
+  --teal-deep: #087F7B;
+  --ink: #172B2D;
+  --charcoal: #101B1D;
+  --white: #FFFFFF;
+  --slate: #647477;
+
+  --border: #E2ECEB;
+  --shadow-soft: 0 8px 30px rgba(16, 43, 45, 0.055);
+  --shadow-card: 0 15px 45px rgba(16, 43, 45, 0.075);
 }
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    box-sizing: border-box;
+    border-color: var(--border);
   }
 
   html {
+    background: var(--mist);
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    background-color: var(--color-paper);
+    scroll-padding-top: 100px;
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-black);
-    font-family: var(--font-sans);
+    margin: 0;
+    min-height: 100vh;
     overflow-x: hidden;
+    background: var(--mist);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 
   ::selection {
-    background: var(--color-coral);
-    color: var(--color-paper);
+    background: var(--teal);
+    color: var(--charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal-deep);
+    outline-offset: 4px;
   }
 }
 
-/* Lenis smooth scroll */
+/* ==========================================
+   LENIS SMOOTH SCROLL
+   ========================================== */
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -78,7 +146,10 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Utilities */
+/* ==========================================
+   REUSABLE UTILITIES
+   ========================================== */
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -88,11 +159,38 @@ html.lenis body {
     text-wrap: pretty;
   }
 
-  /* Subtle grid lines on Paper bg */
+  .brand-text {
+    color: var(--teal-deep);
+  }
+
+  .brand-bg {
+    background: var(--teal);
+  }
+
+  .brand-border {
+    border-color: var(--teal);
+  }
+
+  .section-light {
+    background: var(--white);
+  }
+
+  .section-soft {
+    background: var(--aqua);
+  }
+
   .grid-lines {
     background-image:
-      linear-gradient(to right, color-mix(in oklab, #E4DED2 35%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, #E4DED2 35%, transparent) 1px, transparent 1px);
+      linear-gradient(
+        to right,
+        rgba(39, 198, 194, 0.07) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(39, 198, 194, 0.07) 1px,
+        transparent 1px
+      );
     background-size: 64px 64px;
   }
 
@@ -100,95 +198,85 @@ html.lenis body {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.04;
+    opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* Stone-tinted glass — used on light Paper sections */
+  /* Clean glass surfaces */
+
   .glass {
-    background: color-mix(in oklab, #E4DED2 20%, transparent);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid color-mix(in oklab, #E4DED2 40%, transparent);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(39, 198, 194, 0.15);
   }
 
-  /* Paper-based glass — contact modal */
   .glass-light {
-    background: color-mix(in oklab, #F6F4F1 88%, transparent);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border: 1px solid color-mix(in oklab, #E4DED2 60%, transparent);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
   }
 
   .glass-white {
-    background: color-mix(in oklab, #ffffff 65%, transparent);
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    border: 1px solid color-mix(in oklab, #ffffff 80%, transparent);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-soft);
   }
 
-  /* Enhanced glassmorphism for dropdown menus */
+  /* Dropdown */
+
   .glass-dropdown {
-    background: linear-gradient(135deg,
-        rgba(246, 244, 241, 0.90),
-        rgba(228, 222, 210, 0.75));
-    backdrop-filter: blur(32px) saturate(180%);
-    -webkit-backdrop-filter: blur(32px) saturate(180%);
-    border: 1px solid rgba(228, 222, 210, 0.85);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 8px 32px rgba(0, 0, 0, 0.10),
-      0 0 1px rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
   }
 
-  /* Navbar pill — dark frosted glass that reads well over
-     both the cinematic hero and light Paper sections */
+  /* Navbar */
+
   .glass-panel {
-    background: color-mix(in oklab, #000000 58%, transparent);
-    backdrop-filter: blur(22px) saturate(170%);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    border: 1px solid color-mix(in oklab, #F6F4F1 16%, transparent);
-    box-shadow:
-      0 1px 0 0 color-mix(in oklab, #F6F4F1 12%, transparent) inset,
-      0 18px 50px -18px rgba(0, 0, 0, 0.65);
+    background: rgba(16, 27, 29, 0.94);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(39, 198, 194, 0.2);
+    box-shadow: 0 12px 40px rgba(16, 27, 29, 0.14);
   }
 
   .cglass-panel {
     position: relative;
-    background: rgba(17, 17, 17, 0.26);
-    background-image: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.2),
-        rgba(255, 255, 255, 0.05) 26%,
-        rgba(255, 255, 255, 0.02) 55%,
-        rgba(249, 92, 75, 0.06));
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 18px 45px -20px rgba(10, 10, 15, 0.9),
-      0 0 0 1px rgba(255, 255, 255, 0.03);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
     overflow: hidden;
+    background: rgba(16, 27, 29, 0.94);
+    border: 1px solid rgba(39, 198, 194, 0.22);
+    box-shadow: 0 18px 45px rgba(16, 27, 29, 0.12);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
   }
 
   .cglass-panel::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(120deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.18) 35%,
-        transparent 60%);
+    pointer-events: none;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(39, 198, 194, 0.08),
+      transparent
+    );
     transform: translateX(-120%);
     transition: transform 0.8s ease;
-    pointer-events: none;
   }
 
   .cglass-panel:hover::before,
   .cglass-panel:focus-within::before {
     transform: translateX(120%);
   }
+
+  /* Dropdown animation */
 
   .menu-pop {
     transform-origin: top center;
@@ -198,89 +286,160 @@ html.lenis body {
     pointer-events: none;
     transition:
       opacity 0.3s ease,
-      transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+      transform 0.3s ease,
       visibility 0.3s;
   }
 
-  .menu-pop[data-open='true'] {
+  .menu-pop[data-open="true"] {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0) scale(1);
     pointer-events: auto;
   }
 
-  /* animated underline for nav links — coral */
+  /* Navigation underline */
+
   .nav-link {
     position: relative;
   }
 
   .nav-link::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
-    bottom: -3px;
-    height: 1px;
+    bottom: -4px;
     width: 100%;
-    background: var(--color-coral);
+    height: 2px;
+    background: var(--teal);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: transform 0.35s ease;
   }
 
   .nav-link:hover::after,
-  .nav-link[data-active='true']::after {
+  .nav-link[data-active="true"]::after {
     transform: scaleX(1);
     transform-origin: left;
   }
 
-  /* Coral Scrollbar */
+  /* Premium card */
+
+  .premium-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .premium-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(39, 198, 194, 0.5);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Buttons */
+
+  .btn-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    background: var(--teal);
+    color: var(--charcoal);
+    font-weight: 700;
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .btn-brand:hover {
+    background: #20B3AF;
+    transform: translateY(-2px);
+  }
+
+  /* Scrollbar */
+
   ::-webkit-scrollbar {
-    width: 12px;
+    width: 9px;
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-paper);
+    background: var(--mist);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-coral);
-    border-radius: 6px;
-    border: 2px solid var(--color-paper);
-    transition: background 0.3s ease;
+    background: #A5DCD9;
+    border: 2px solid var(--mist);
+    border-radius: 20px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in oklab, var(--color-coral) 80%, #000000);
+    background: var(--teal-deep);
   }
 
-  /* Firefox Scrollbar */
   * {
-    scrollbar-color: var(--color-coral) var(--color-paper);
+    scrollbar-color: #A5DCD9 var(--mist);
     scrollbar-width: thin;
   }
 }
 
-/* Cursor-follow mask reveal (used by MaskRevealText) */
+/* ==========================================
+   MASK REVEAL
+   ========================================== */
+
 .mask {
   mask-repeat: no-repeat;
   -webkit-mask-repeat: no-repeat;
   mask-size: 40px;
   -webkit-mask-size: 40px;
-  mask-image: url('/cursor.svg');
-  -webkit-mask-image: url('/cursor.svg');
+  mask-image: url("/cursor.svg");
+  -webkit-mask-image: url("/cursor.svg");
 }
 
-/* Custom cursor: hide native on desktop pointer devices */
-@media (hover: hover) and (pointer: fine) {
+.project-cover-art {
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(54,203,200,0.6), transparent 30%),
+    radial-gradient(circle at 20% 90%, rgba(10,124,121,0.75), transparent 42%),
+    linear-gradient(135deg, #061719, #123e42 55%, #087F7B);
+}
 
+/* ==========================================
+   CUSTOM CURSOR
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
   .cursor-hidden,
   .cursor-hidden * {
     cursor: none !important;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* ==========================================
+   RESPONSIVE & ACCESSIBILITY
+   ========================================== */
 
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .premium-card:hover {
+    transform: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {

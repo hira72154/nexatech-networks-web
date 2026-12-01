@@ -1,65 +1,60 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
-import { Project } from '@/lib/projects'
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import type { Project } from '@/lib/projects'
 
-function Card({ project }: { project: Project }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <Link
-      href={`/work/${project.slug}`}
-      className="group relative block h-full w-full overflow-hidden rounded-none transition-all duration-500 hover:rounded-[60px] lg:w-1/2"
-    >
-      <img
-        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-        src={project.image}
-        alt={project.title}
-      />
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/0 transition-all duration-400 group-hover:bg-black/45" />
-
-      {/* Hover label */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        {/* Coral pill */}
-        <span
-          className="rounded-full px-7 py-3 font-sans text-sm font-semibold uppercase tracking-[0.2em] backdrop-blur-md"
-          style={{ backgroundColor: 'var(--color-coral)', color: '#ffffff' }}
-        >
-          View Project
+    <article className="h-full overflow-hidden rounded-2xl border border-[#DDECEB] bg-white shadow-[0_10px_32px_rgba(16,43,45,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(16,43,45,0.12)]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#EAF7F6]">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.title} project preview`}
+            loading={index < 3 ? 'eager' : 'lazy'}
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <div className="project-cover-art flex h-full w-full flex-col justify-end p-6">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65">NexaTech Networks</span>
+            <span className="mt-2 text-2xl font-semibold uppercase tracking-tight text-white">{project.title}</span>
+          </div>
+        )}
+        <span className="absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-full border border-white/30 bg-[#07262B]/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur sm:text-xs">
+          {project.category}
         </span>
-        <h2
-          className="font-sans text-2xl font-light uppercase tracking-widest lg:text-3xl"
-          style={{ color: '#ffffff' }}
-        >
+      </div>
+
+      <div className="flex h-[255px] flex-col p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#087F7B]">
+          <span>Project {project.index}</span>
+          {project.year && <span className="text-[#647477]">{project.year}</span>}
+        </div>
+
+        <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-[#172B2D] sm:text-2xl">
           {project.title}
         </h2>
-      </div>
-
-      {/* Bottom gradient info strip */}
-      <div
-        className="absolute bottom-0 left-0 right-0 translate-y-full p-6 transition-transform duration-400 group-hover:translate-y-0"
-        style={{
-          background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)',
-        }}
-      >
-        <p className="text-xs font-medium uppercase tracking-[0.2em]"
-          style={{ color: 'rgba(249,92,75,0.9)' }}>
-          {project.category} · {project.year}
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#647477]">
+          {project.summary}
         </p>
-      </div>
-    </Link>
-  )
-}
 
-export function ProjectCard({ project1, project2 }: { project1: Project; project2?: Project }) {
-  return (
-    <>
-      <Card project={project1} />
-      {project2 ? (
-        <Card project={project2} />
-      ) : (
-        <div className="hidden lg:block lg:w-1/2" />
-      )}
-    </>
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
+          {project.website && (
+            <a
+              href={project.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#087F7B] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#066965] sm:text-sm"
+            >
+              Visit Website <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
+          {!project.externalOnly && (
+            <Link href={`/work/${project.slug}`} className="inline-flex items-center gap-1 text-xs font-semibold text-[#087F7B] transition-colors hover:text-[#064E4B] sm:text-sm">
+              Case Study <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }

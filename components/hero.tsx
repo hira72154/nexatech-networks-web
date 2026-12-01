@@ -1,10 +1,13 @@
+
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Image from 'next/image'
 import { gsap } from 'gsap'
-import { ArrowUpRight } from 'lucide-react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ArrowUpRight, MoveDown } from 'lucide-react'
 import { useContact } from '@/components/contact-modal'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function Hero({ startDelay = 0 }: { startDelay?: number }) {
   const root = useRef<HTMLDivElement>(null)
@@ -19,55 +22,44 @@ export function Hero({ startDelay = 0 }: { startDelay?: number }) {
     ).matches
 
     const items = el.querySelectorAll('[data-reveal]')
-    const robots = el.querySelectorAll('.robot-container')
-    const robotInners = el.querySelectorAll('.robot-inner')
+    const background = el.querySelector('.hero-background')
+    const inner = el.querySelector('.hero-inner')
 
     if (reduced) {
       gsap.set(items, { opacity: 1, y: 0 })
-      gsap.set(robots, { opacity: 1 })
+      gsap.set(background, { opacity: 1 })
       return
     }
 
     const ctx = gsap.context(() => {
-      // 1. Stagger text reveal
       gsap.fromTo(
         items,
-        {
-          opacity: 0,
-          y: 40,
-        },
+        { opacity: 0, y: 35 },
         {
           opacity: 1,
           y: 0,
-          duration: 1.2,
-          ease: 'power3.out',
-          stagger: 0.12,
+          duration: 1,
+          stagger: 0.13,
           delay: startDelay,
+          ease: 'power3.out',
         }
       )
 
-      // 2. Reveal video/background container
-      if (robots.length > 0) {
-        gsap.fromTo(
-          robots,
-          {
-            opacity: 0,
-            scale: 0.98,
-          },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 2,
-            ease: 'power2.out',
-            delay: startDelay + 0.2,
-          }
-        )
-      }
+      gsap.fromTo(
+        background,
+        { opacity: 0, scale: 1.04 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 1.8,
+          delay: startDelay,
+          ease: 'power2.out',
+        }
+      )
 
-      // 3. Scroll parallax
-      if (robotInners.length > 0) {
-        gsap.to(robotInners, {
-          yPercent: 8,
+      if (inner) {
+        gsap.to(inner, {
+          yPercent: 5,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
@@ -79,22 +71,16 @@ export function Hero({ startDelay = 0 }: { startDelay?: number }) {
       }
     }, el)
 
-    // 4. Mouse move parallax
     const handleMouseMove = (e: MouseEvent) => {
-      if (reduced || robotInners.length === 0) return
+      if (window.matchMedia('(pointer: coarse)').matches) return
 
-      const { clientX, clientY } = e
+      const x = (e.clientX / window.innerWidth - 0.5) * 15
+      const y = (e.clientY / window.innerHeight - 0.5) * 15
 
-      const xPos =
-        (clientX / window.innerWidth - 0.5) * 40
-
-      const yPos =
-        (clientY / window.innerHeight - 0.5) * 40
-
-      gsap.to(robotInners, {
-        x: xPos,
-        y: yPos,
-        duration: 2.5,
+      gsap.to(inner, {
+        x,
+        y,
+        duration: 1.5,
         ease: 'power2.out',
         overwrite: 'auto',
       })
@@ -108,122 +94,41 @@ export function Hero({ startDelay = 0 }: { startDelay?: number }) {
     }
   }, [startDelay])
 
-  // 5. Video playback
   useEffect(() => {
     const video = root.current?.querySelector(
-      '.herovideo'
+      '.hero-video'
     ) as HTMLVideoElement | null
 
     if (!video) return
 
-    // 5% slower
-    video.playbackRate = 0.95
-
-    // Native looping
-    video.loop = true
-
-    // Prevent unnecessary browser behavior
     video.muted = true
+    video.loop = true
     video.playsInline = true
 
-    let retryTimeout: ReturnType<typeof setTimeout> | null = null
-
     const startVideo = () => {
-      video.playbackRate = 0.95
+      if (document.hidden) return
 
-      const promise = video.play()
-
-      if (promise !== undefined) {
-        promise.catch(() => {
-          // Browser may temporarily block autoplay.
-          // We retry after the video becomes ready.
-        })
-      }
+      video.play().catch(() => {
+        // Autoplay may be blocked by browser settings.
+      })
     }
 
-    // Start when enough video data is available
-    const handleLoadedData = () => {
-      startVideo()
-    }
-
-    // If the video somehow ends despite loop,
-    // restart it immediately.
-    const handleEnded = () => {
-      video.currentTime = 0
-      startVideo()
-    }
-
-    // If playback gets interrupted/stalled,
-    // attempt to continue without constantly
-    // manipulating currentTime.
-    const handleCanPlay = () => {
-      if (video.paused) {
+    const handleVisibility = () => {
+      if (document.hidden) {
+        video.pause()
+      } else {
         startVideo()
       }
     }
 
-    const handleStalled = () => {
-      if (retryTimeout) {
-        clearTimeout(retryTimeout)
-      }
+    video.addEventListener('canplay', startVideo)
+    document.addEventListener('visibilitychange', handleVisibility)
 
-      retryTimeout = setTimeout(() => {
-        if (video.paused) {
-          startVideo()
-        }
-      }, 300)
-    }
-
-    video.addEventListener(
-      'loadeddata',
-      handleLoadedData
-    )
-
-    video.addEventListener(
-      'canplay',
-      handleCanPlay
-    )
-
-    video.addEventListener(
-      'ended',
-      handleEnded
-    )
-
-    video.addEventListener(
-      'stalled',
-      handleStalled
-    )
-
-    // If already loaded
-    if (video.readyState >= 2) {
-      startVideo()
-    }
+    if (video.readyState >= 2) startVideo()
 
     return () => {
-      if (retryTimeout) {
-        clearTimeout(retryTimeout)
-      }
-
-      video.removeEventListener(
-        'loadeddata',
-        handleLoadedData
-      )
-
-      video.removeEventListener(
-        'canplay',
-        handleCanPlay
-      )
-
-      video.removeEventListener(
-        'ended',
-        handleEnded
-      )
-
-      video.removeEventListener(
-        'stalled',
-        handleStalled
-      )
-
+      video.removeEventListener('canplay', startVideo)
+      document.removeEventListener('visibilitychange', handleVisibility)
       video.pause()
     }
   }, [])
@@ -232,339 +137,150 @@ export function Hero({ startDelay = 0 }: { startDelay?: number }) {
     <section
       ref={root}
       id="hero"
-      className="relative flex min-h-screen w-full items-center justify-center px-1.5 py-3 sm:px-2.5 sm:py-4 lg:px-3 lg:py-5"
-      style={{
-        backgroundColor: 'var(--color-paper)',
-      }}
+      className="relative flex min-h-screen w-full items-center justify-center bg-[#F1FAFA] px-2 py-3 sm:px-3 lg:px-4"
     >
-      {/* Framed Viewport Container */}
-      <div
-        className="
-          relative
-          w-full
-          h-[calc(100svh-2.5rem)]
-          min-h-[680px]
-          max-h-[850px]
-          overflow-hidden
-          rounded-[1rem]
-          md:rounded-[1.5rem]
-        "
-      >
-        {/* Background Video & Warm Cinematic Environment */}
-        <div className="robot-container absolute inset-0 z-0 pointer-events-none bg-black">
+      <div className="relative h-[calc(100svh-1.5rem)] min-h-[620px] max-h-[900px] w-full overflow-hidden rounded-2xl bg-[#07262B] md:rounded-[2rem]">
 
-          {/* Video */}
-          <div className="robot-inner absolute inset-[-5%] w-[110%] h-[110%]">
+        {/* Background video */}
+        <div className="hero-background absolute inset-0 overflow-hidden">
+          <div className="hero-inner absolute inset-[-4%] h-[108%] w-[108%]">
             <video
-              className="
-                hero-video
-                absolute
-                inset-0
-                h-full
-                w-full
-                object-cover
-                object-[65%_center]
-                md:object-[75%_center]
-                lg:object-[80%_center]
-              "
+              className="hero-video h-full w-full object-cover object-[65%_center] md:object-center"
               autoPlay
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
+              aria-hidden="true"
             >
-              <source
-                src="/herovideo.mp4"
-                type="video/mp4"
-              />
+              <source src="/herovideo.mp4" type="video/mp4" />
             </video>
           </div>
-
-          {/* Warm coral/orange cinematic color grade */}
-          <div
-            className="
-              absolute
-              inset-0
-              mix-blend-color
-              opacity-50
-            "
-            style={{ backgroundColor: '#7a2010' }}
-          />
-
-          {/* Dark left side for text readability */}
-          <div
-            className="
-              absolute
-              inset-0
-              bg-gradient-to-r
-              from-black/95
-              via-black/60
-              to-transparent
-              md:w-[75%]
-            "
-          />
-
-          {/* Bottom cinematic fade */}
-          <div
-            className="
-              absolute
-              inset-0
-              bg-gradient-to-t
-              from-black/80
-              via-transparent
-              to-black/20
-            "
-          />
-
-          {/* Warm orange atmospheric tint */}
-          <div
-            className="
-              absolute
-              inset-0
-              bg-gradient-to-tr
-              from-black
-              via-transparent
-              to-[#F95C4B]
-              mix-blend-multiply
-              opacity-40
-            "
-          />
-
-          {/* Coral glow — top right */}
-          <div
-            className="
-              absolute
-              top-[10%]
-              right-[-10%]
-              h-[90vh]
-              w-[90vh]
-              rounded-full
-              blur-[120px]
-              mix-blend-screen
-            "
-            style={{ backgroundColor: 'rgba(249,92,75,0.22)' }}
-          />
-
-          {/* Grid */}
-          <div
-            className="
-              grid-lines
-              absolute
-              inset-0
-              opacity-20
-              mix-blend-overlay
-            "
-          />
-
-          {/* Noise */}
-          <div
-            className="
-              noise
-              absolute
-              inset-0
-              opacity-15
-            "
-          />
         </div>
 
-        {/* Content */}
-        <div
-          className="
-            relative
-            z-10
-            mx-auto
-            flex
-            h-full
-            w-full
-            max-w-7xl
-            items-center
-            px-6
-            py-12
-            md:px-10
-            lg:px-12
-          "
-        >
-          <div className="w-full md:w-[65%] lg:w-[55%]">
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#041B20]/95 via-[#07262B]/75 to-[#07262B]/20" />
 
-            {/* Eyebrow */}
-            <p
+        {/* Bottom overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#041B20]/80 via-transparent to-[#041B20]/20" />
+
+        {/* Teal atmospheric light */}
+        <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-[#36CBC8]/15 blur-[120px]" />
+
+        {/* Grid */}
+        <div className="grid-lines pointer-events-none absolute inset-0 opacity-20" />
+
+        {/* Main content */}
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-6 py-16 sm:px-10 md:px-14 lg:px-20">
+
+          <div className="w-full max-w-3xl">
+
+            {/* Brand label */}
+            <div
               data-reveal
-              className="
-                mb-6
-                text-xs
-                font-semibold
-                uppercase
-                tracking-[0.3em]
-              "
-              style={{
-                color: 'var(--color-coral)',
-              }}
+              className="mb-7 flex items-center gap-3"
             >
-              Skill. Solution. Scale.
-            </p>
+              <span className="h-px w-10 bg-[#36CBC8]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#65DCD7]">
+                NexaTech Networks
+              </span>
+            </div>
 
-            {/* Heading */}
-            <h1
-              className="
-                max-w-3xl
-                font-sans
-                text-[10vw]
-                font-light
-                leading-[0.95]
-                tracking-tight
-                text-balance
-                sm:text-6xl
-                md:text-[4.5rem]
-                lg:text-[5.25rem]
-              "
-              style={{
-                color: 'var(--color-paper)',
-              }}
-            >
-              <span
-                data-reveal
-                className="block drop-shadow-lg"
-              >
-                We Build{' '}
-                <span
-                  className="
-                    bg-gradient-to-r
-                    from-[var(--color-coral)]
-                    to-orange-300
-                    bg-clip-text
-                    font-serif
-                    italic
-                    text-transparent
-                  "
-                >
-                  Skill
-                </span>{' '}
-                Into
+            {/* Main heading */}
+            <h1 className="text-balance font-sans text-[12vw] font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+
+              <span data-reveal className="block">
+                Technology
+              </span>
+
+              <span data-reveal className="block">
+                That Moves
               </span>
 
               <span
                 data-reveal
-                className="
-                  mt-1
-                  block
-                  drop-shadow-lg
-                  md:mt-2
-                "
+                className="block text-[#36CBC8]"
               >
-                Every Solution.
+                Business Forward.
               </span>
+
             </h1>
 
             {/* Description */}
             <p
               data-reveal
-              className="
-                mt-8
-                max-w-lg
-                text-base
-                font-light
-                leading-relaxed
-                md:text-lg
-                lg:text-xl
-              "
-              style={{
-                color:
-                  'color-mix(in oklab, #F6F4F1 85%, transparent)',
-                textShadow:
-                  '0 2px 10px rgba(0,0,0,0.5)',
-              }}
+              className="mt-7 max-w-xl text-sm leading-7 text-white/75 sm:text-base md:text-lg"
             >
-              NexaTech Networks is a premium technology studio.
-              We pair sharp engineering with editorial design
-              to build products that scale — calmly,
-              confidently, and with craft.
+              We transform ideas into powerful digital experiences
+              through intelligent technology, creative design,
+              and scalable software solutions.
             </p>
 
-            {/* Buttons */}
+            {/* Services tags */}
             <div
               data-reveal
-              className="
-                mt-10
-                flex
-                flex-wrap
-                items-center
-                gap-4
-              "
+              className="mt-6 flex flex-wrap gap-2"
             >
-              {/* Primary CTA */}
+              {['Web Development', 'Artificial Intelligence', 'Cloud Solutions'].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs text-white/80 backdrop-blur-sm"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+
+            {/* CTA buttons */}
+            <div
+              data-reveal
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
               <button
                 onClick={open}
-                data-cursor
-                className="
-                  group
-                  relative
-                  flex
-                  items-center
-                  gap-3
-                  overflow-hidden
-                  rounded-full
-                  px-8
-                  py-4
-                  text-sm
-                  font-medium
-                  transition-transform
-                  hover:scale-[1.02]
-                  active:scale-[0.98]
-                  shadow-[0_0_20px_rgba(249,92,75,0.25)]
-                "
-                style={{
-                  backgroundColor: 'var(--color-coral)',
-                  color: 'var(--color-paper)',
-                }}
+                className="group flex items-center gap-3 rounded-full bg-[#36CBC8] px-7 py-4 text-sm font-semibold text-[#07262B] transition-all duration-300 hover:-translate-y-1 hover:bg-[#65DCD7] hover:shadow-[0_10px_35px_rgba(54,203,200,0.25)]"
               >
-                <span className="relative z-10">
-                  Start Your Project
-                </span>
+                Let's Build Together
 
                 <ArrowUpRight
-                  className="
-                    relative
-                    z-10
-                    h-4
-                    w-4
-                    transition-transform
-                    duration-300
-                    group-hover:translate-x-1
-                    group-hover:-translate-y-1
-                  "
+                  size={18}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </button>
 
-              {/* Secondary CTA */}
               <a
                 href="#work"
-                data-cursor
-                className="
-                  group
-                  flex
-                  items-center
-                  gap-3
-                  rounded-full
-                  border
-                  border-white/20
-                  bg-black/20
-                  px-8
-                  py-4
-                  text-sm
-                  font-medium
-                  backdrop-blur-md
-                  transition-all
-                  hover:border-white/40
-                  hover:bg-white/10
-                "
-                style={{
-                  color: 'var(--color-paper)',
-                }}
+                className="group flex items-center gap-3 rounded-full border border-white/30 px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:border-[#36CBC8] hover:bg-white/10"
               >
-                See Our Work
+                Explore Our Work
+
+                <ArrowUpRight
+                  size={17}
+                  className="text-[#36CBC8] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </a>
             </div>
+
           </div>
+        </div>
+
+        {/* Bottom indicator */}
+        <div className="absolute bottom-7 left-7 right-7 z-10 flex items-center justify-between border-t border-white/15 pt-5 sm:left-10 sm:right-10">
+
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">
+            Innovation • Technology • Growth
+          </span>
+
+          <a
+            href="#work"
+            aria-label="Scroll to projects"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#36CBC8] transition-all hover:border-[#36CBC8] hover:bg-[#36CBC8]/10"
+          >
+            <MoveDown size={17} />
+          </a>
+
         </div>
       </div>
     </section>

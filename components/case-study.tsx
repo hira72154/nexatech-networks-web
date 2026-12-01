@@ -234,7 +234,7 @@ function CaseStudyInner({
 
           {/* Right — Laptop with coral shape underneath */}
           <div data-media-card className="relative w-full">
-            {/* Orange coral blob shape behind laptop */}
+            {/* Teal brand shape behind laptop */}
             <div
               className="absolute inset-x-[-8%] bottom-[-12%] top-[18%] rounded-[2rem] md:rounded-[3rem] -z-10"
               style={{
@@ -362,7 +362,7 @@ function CaseStudyInner({
           <button
             onClick={open}
             data-cursor
-            className="group mt-12 inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-medium uppercase tracking-widest transition-all hover:scale-105 hover:shadow-[0_8px_30px_rgba(249,92,75,0.4)]"
+            className="group mt-12 inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-medium uppercase tracking-widest transition-all hover:scale-105 hover:shadow-[0_8px_30px_rgba(10,124,121,0.4)]"
             style={{ backgroundColor: 'var(--color-coral)', color: '#ffffff' }}
           >
             Start Your Project
@@ -431,7 +431,7 @@ function TechLogo({ name }: { name: string }) {
   }
 
   const slug = getSlug(name)
-  const url = `https://cdn.simpleicons.org/${slug}/F95C4B`
+  const url = `https://cdn.simpleicons.org/${slug}/087F7B`
 
   return (
     <img

@@ -24,23 +24,25 @@ const instrument = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: 'NexaTech Networks — Skill. Solution. Scale.',
-   icons: {
-    icon: '/favicon.ico',
+  icons: {
+    icon: '/Logo.png',
+    shortcut: '/Logo.png',
+    apple: '/Logo.png',
   },
   description:
     'NexaTech Networks is a premium technology studio building skill into every solution — design, development, AI, cloud and growth.',
-  generator: 'v0.app',
   openGraph: {
     title: 'NexaTech Networks — Skill. Solution. Scale.',
     description:
       'A premium technology studio building skill into every solution.',
     type: 'website',
+    images: ['/Logo.png'],
   },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#F95C4B',
+  themeColor: '#36CBC8',
   width: 'device-width',
   initialScale: 1,
 }

@@ -1,30 +1,31 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { createPortal } from 'react-dom'
 import {
   ChevronDown,
   MessageSquare,
   Menu,
-  ArrowRight,
+  ArrowUpRight,
 } from 'lucide-react'
-import { createPortal } from 'react-dom'
-import { usePathname } from 'next/navigation'
+
 import FullScreenNav from './full-screen-nav'
 import { useContact } from '@/components/contact-modal'
 
 const WHO_WE_ARE = [
-  { label: 'What makes us different', href: '/difference' },
-  { label: 'Mission statement', href: '/mission' },
-  { label: 'About', href: '/team' },
+  { label: 'What Makes Us Different', href: '/difference' },
+  { label: 'Our Mission', href: '/mission' },
+  { label: 'About Us', href: '/team' },
 ]
 
 const LINKS = [
   { label: 'Home', href: '/#hero' },
   { label: 'About', href: '/#about' },
   { label: 'Services', href: '/services' },
-  { label: 'Client project', href: '/projects' },
+  { label: 'Projects', href: '/projects' },
 ]
 
 export function Navbar({ delay = 0 }: { delay?: number }) {
@@ -32,30 +33,34 @@ export function Navbar({ delay = 0 }: { delay?: number }) {
   const [dropOpen, setDropOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
+
   const { open: openContact } = useContact()
 
+  // Mount portal after client rendering
   useEffect(() => {
     setMounted(true)
   }, [])
 
+  // Lock scrolling when mobile navigation is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
 
     if (open) {
-      ; (window as any).__lenis?.stop?.()
+      ;(window as any).__lenis?.stop?.()
     } else {
-      ; (window as any).__lenis?.start?.()
+      ;(window as any).__lenis?.start?.()
     }
 
     return () => {
       document.body.style.overflow = ''
-        ; (window as any).__lenis?.start?.()
+      ;(window as any).__lenis?.start?.()
     }
   }, [open])
 
+  // Navbar scroll effect
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 16)
+      setScrolled(window.scrollY > 20)
     }
 
     handleScroll()
@@ -76,201 +81,125 @@ export function Navbar({ delay = 0 }: { delay?: number }) {
           <>
             <header
               className="pointer-events-none fixed inset-x-0 top-0 z-[100]"
-              style={{
-                animationDelay: `${delay}s`,
-              }}
+              style={{ animationDelay: `${delay}s` }}
             >
-              <div className="mx-auto flex w-full items-center justify-center px-4 pt-4 sm:px-8 sm:pt-6">
+              <div className="mx-auto flex w-full items-center justify-center px-4 pt-4 sm:px-8 sm:pt-5">
+
                 <nav
-                  className={[
-                    // Base
-                    'pointer-events-auto relative flex h-[62px] w-full max-w-[980px] items-center justify-between rounded-full px-2',
-                    // Glass
-                    'border border-white/25',
-                    'bg-black/[0.12]',
-                    'backdrop-blur-[24px]',
-                    'backdrop-saturate-[180%]',
-                    // Depth
-                    'shadow-[0_8px_32px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(255,255,255,0.06)]',
-                    // Transition
-                    'transition-all duration-500 ease-out',
-                    scrolled
-                      ? 'bg-black/[0.18] border-white/30 shadow-[0_12px_40px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.4)]'
-                      : '',
-                  ].join(' ')}
+                  aria-label="Main navigation"
+                  className={`
+                    pointer-events-auto relative flex h-[66px]
+                    w-full max-w-[1120px] items-center justify-between
+                    rounded-full px-3 sm:px-5
+                    border border-[#DDECEB]
+                    bg-white/95 backdrop-blur-2xl
+                    transition-all duration-300
+                    ${scrolled
+                      ? 'shadow-[0_12px_35px_rgba(16,43,45,0.12)]'
+                      : 'shadow-[0_5px_22px_rgba(16,43,45,0.06)]'
+                    }
+                  `}
                 >
-                  {/* Glass reflection */}
-                  <div className="pointer-events-none absolute inset-x-[2%] top-[1px] h-[35%] rounded-full bg-gradient-to-b from-white/20 to-transparent opacity-70" />
 
-                  {/* Subtle glass glow */}
-                  <div className="pointer-events-none absolute -inset-px rounded-full bg-gradient-to-r from-white/8 via-transparent to-white/8 opacity-60" />
+                  {/* Logo */}
+                  <Link
+                    href="/"
+                    aria-label="NexaTech Networks Home"
+                    className="relative z-10 flex shrink-0 items-center gap-2.5"
+                    onClick={() => setDropOpen(false)}
+                  >
+                    <Image
+                      src="/Logo.png"
+                      alt="NexaTech Networks"
+                      width={46}
+                      height={46}
+                      priority
+                      className="h-11 w-11 rounded-full object-contain"
+                    />
 
-                  {/* ================================================= */}
-                  {/* LOGO */}
-                  {/* ================================================= */}
-
-                  <div className="relative z-10 flex shrink-0 items-center -ml-2">
-                    <Link
-                      href="/"
-                      aria-label="NexaTech Networks home"
-                      className="group flex h-12 items-center overflow-hidden rounded-full px-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pr-5"
-                    >
-                      {/* Logo image */}
-                      <span
-                        className="
-                          relative
-                          flex h-14 w-14 shrink-0
-                          items-center justify-center
-                          overflow-hidden
-                          rounded-full
-                          transition-all duration-500
-                          group-hover:scale-[0.92]
-                        "
-                      >
-                        <Image
-                          src="/Nexatech.png"
-                          alt="NexaTech Networks logo"
-                          fill
-                          className="object-contain"
-                          priority
-                        />
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-[15px] font-bold tracking-tight text-[#172B2D] sm:text-base">
+                        NexaTech
                       </span>
-
-                      {/* Company name */}
-                      <span
-                        className="
-                          max-w-0
-                          overflow-hidden
-                          whitespace-nowrap
-                          pl-0
-                          text-sm
-                          font-semibold
-                          text-white
-                          opacity-0
-                          transition-all
-                          duration-500
-                          ease-[cubic-bezier(0.22,1,0.36,1)]
-                          group-hover:max-w-[160px]
-                          group-hover:pl-3
-                          group-hover:opacity-100
-                        "
-                      >
-                        NexaTech Networks
+                      <span className="text-[9px] font-semibold tracking-[0.23em] text-[#087F7B]">
+                        NETWORKS
                       </span>
-                    </Link>
-                  </div>
+                    </span>
+                  </Link>
 
-                  {/* ================================================= */}
-                  {/* DESKTOP NAVIGATION */}
-                  {/* ================================================= */}
+                  {/* Desktop Navigation */}
+                  <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 lg:flex">
 
-                  <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 md:flex">
                     <NavItem href="/#hero">
                       Home
                     </NavItem>
 
-                    {/* Who We Are */}
+                    {/* Who We Are Dropdown */}
                     <div
-                      className="relative group"
+                      className="relative"
                       onMouseEnter={() => setDropOpen(true)}
                       onMouseLeave={() => setDropOpen(false)}
                     >
                       <button
-                        onClick={() =>
-                          setDropOpen((value) => !value)
-                        }
-                        className="
-                          nav-link
-                          flex items-center gap-1
-                          rounded-full
-                          px-4 py-2.5
-                          text-[14px]
-                          font-medium
-                          text-white
-                          transition-all duration-300
-                          hover:bg-white/15
-                          hover:text-white
-                        "
+                        type="button"
+                        onClick={() => setDropOpen((value) => !value)}
                         aria-expanded={dropOpen}
+                        aria-haspopup="true"
+                        className={`
+                          flex items-center gap-1.5 rounded-full px-3.5 py-2.5
+                          text-[13px] font-semibold transition-colors
+                          ${dropOpen
+                            ? 'bg-[#EAF7F6] text-[#087F7B]'
+                            : 'text-[#34494B] hover:bg-[#EAF7F6] hover:text-[#087F7B]'
+                          }
+                        `}
                       >
-                        Who we are
+                        Who We Are
 
                         <ChevronDown
                           size={15}
-                          strokeWidth={1.8}
-                          className={`transition-transform duration-300 ${dropOpen ? 'rotate-180' : ''
-                            }`}
+                          className={`transition-transform duration-300 ${
+                            dropOpen ? 'rotate-180' : ''
+                          }`}
                         />
                       </button>
 
-                      {/* Dropdown */}
+                      {/* Dropdown Panel */}
                       <div
                         className={`
-                          absolute left-0 top-full mt-3
-                          min-w-[280px] w-max
-                          origin-top
-                          rounded-2xl
-                          p-2
-                          transition-all duration-300
+                          absolute left-0 top-full z-50 w-[285px] pt-4
+                          transition-all duration-200
                           ${dropOpen
-                            ? 'visible translate-y-0 scale-100 opacity-100'
-                            : 'invisible -translate-y-2 scale-95 opacity-0'
+                            ? 'visible translate-y-0 opacity-100'
+                            : 'invisible -translate-y-2 opacity-0'
                           }
                         `}
-                        style={{
-                          backgroundColor: 'color-mix(in oklab, #F6F4F1 95%, transparent)',
-                          border: '1px solid color-mix(in oklab, #E4DED2 80%, transparent)',
-                          boxShadow: '0 20px 60px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)',
-                          backdropFilter: 'blur(28px) saturate(180%)',
-                        }}
                       >
-                        {WHO_WE_ARE.map((item, i) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={() => setDropOpen(false)}
-                            className="
-                              group/item
-                              flex items-center justify-between
-                              rounded-xl
-                              px-3.5 py-3
-                              text-[14px]
-                              font-medium
-                              transition-all duration-200
-                              hover:bg-[var(--color-stone)]
-                            "
-                            style={{ color: 'var(--color-black)' }}
-                          >
-                            <span className="flex items-center gap-3 whitespace-nowrap">
-                              <span
-                                className="
-                                  font-mono text-[10px]
-                                  transition-colors
-                                "
-                                style={{
-                                  color: 'color-mix(in oklab, var(--color-coral) 70%, transparent)',
-                                }}
-                              >
-                                0{i + 1}
+                        <div className="rounded-2xl border border-[#E2ECEB] bg-white p-2 shadow-[0_18px_50px_rgba(16,43,45,0.12)]">
+
+                          {WHO_WE_ARE.map((item, index) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setDropOpen(false)}
+                              className="group flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-medium text-[#34494B] transition-colors hover:bg-[#EAF7F6] hover:text-[#087F7B]"
+                            >
+                              <span className="flex items-center gap-3">
+                                <span className="font-mono text-[10px] text-[#27C6C2]">
+                                  0{index + 1}
+                                </span>
+
+                                {item.label}
                               </span>
 
-                              {item.label}
-                            </span>
+                              <ArrowUpRight
+                                size={15}
+                                className="text-[#087F7B] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                              />
+                            </Link>
+                          ))}
 
-                            <ArrowRight
-                              size={15}
-                              className="
-                                ml-4
-                                -translate-x-1
-                                opacity-0
-                                transition-all duration-300
-                                group-hover/item:translate-x-0
-                                group-hover/item:opacity-100
-                              "
-                              style={{ color: 'var(--color-coral)' }}
-                            />
-                          </Link>
-                        ))}
+                        </div>
                       </div>
                     </div>
 
@@ -282,69 +211,86 @@ export function Navbar({ delay = 0 }: { delay?: number }) {
                         {link.label}
                       </NavItem>
                     ))}
+
                   </div>
 
-                  {/* ================================================= */}
-                  {/* RIGHT ACTIONS */}
-                  {/* ================================================= */}
+                  {/* Right Actions */}
+                  <div className="relative z-10 flex shrink-0 items-center gap-2">
 
-                  <div className="relative z-10 flex items-center gap-2 pr-1">
                     {/* Contact */}
                     <button
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        openContact()
-                      }}
-                      className="
-                        group
-                        flex h-11 w-11
-                        items-center justify-center
-                        rounded-full
-                        border border-white/10
-                        bg-black
-                        text-white
-                        shadow-[0_4px_15px_rgba(0,0,0,0.2)]
-                        transition-all duration-300
-                        hover:scale-105
-                        hover:bg-black/80
-                      "
+                      type="button"
+                      onClick={openContact}
                       aria-label="Open contact form"
+                      className="
+                        flex h-10 w-10 items-center justify-center
+                        rounded-full border border-[#DDECEB]
+                        bg-white text-[#087F7B]
+                        transition-all duration-300
+                        hover:border-[#27C6C2]
+                        hover:bg-[#EAF7F6]
+                        sm:h-11 sm:w-11
+                      "
                     >
-                      <MessageSquare
-                        size={17}
-                        strokeWidth={2}
-                        className="transition-transform duration-500 group-hover:-rotate-12"
-                      />
+                      <MessageSquare size={18} />
                     </button>
 
-                    {/* Menu */}
+                    {/* Mobile Menu */}
                     <button
+                      type="button"
                       onClick={() => setOpen(true)}
+                      aria-label="Open navigation menu"
                       className="
-                        flex h-11 w-11
-                        items-center justify-center
-                        rounded-full
-                        border border-white/10
-                        bg-black
-                        text-white
-                        shadow-[0_4px_15px_rgba(0,0,0,0.2)]
+                        flex h-10 w-10 items-center justify-center
+                        rounded-full bg-[#27C6C2]
+                        text-[#101B1D]
                         transition-all duration-300
-                        hover:scale-105
-                        hover:bg-black/80
+                        hover:bg-[#20B3AF]
+                        sm:h-11 sm:w-11
+                        lg:hidden
                       "
-                      aria-label="Open menu"
                     >
-                      <Menu
-                        size={18}
-                        strokeWidth={2}
-                      />
+                      <Menu size={20} />
                     </button>
+
+                    {/* Desktop CTA */}
+                    <button
+                      type="button"
+                      onClick={openContact}
+                      className="
+                        hidden items-center gap-2 rounded-full
+                        bg-[#101B1D] px-5 py-3
+                        text-xs font-bold text-white
+                        transition-all duration-300
+                        hover:bg-[#087F7B]
+                        lg:flex
+                      "
+                    >
+                      Let's Talk
+                      <ArrowUpRight size={15} />
+                    </button>
+
+                    {/* Tablet Menu */}
+                    <button
+                      type="button"
+                      onClick={() => setOpen(true)}
+                      aria-label="Open navigation menu"
+                      className="
+                        hidden h-11 w-11 items-center justify-center
+                        rounded-full bg-[#27C6C2] text-[#101B1D]
+                        transition-all hover:bg-[#20B3AF]
+                        md:flex lg:hidden
+                      "
+                    >
+                      <Menu size={20} />
+                    </button>
+
                   </div>
                 </nav>
               </div>
             </header>
 
+            {/* Existing Full Screen Navigation */}
             <FullScreenNav
               open={open}
               setOpen={setOpen}
@@ -356,9 +302,9 @@ export function Navbar({ delay = 0 }: { delay?: number }) {
   )
 }
 
-/* ========================================================= */
-/* NAV ITEM */
-/* ========================================================= */
+/* ==========================================
+   NAVIGATION LINK
+   ========================================== */
 
 function NavItem({
   href,
@@ -367,60 +313,15 @@ function NavItem({
   href: string
   children: React.ReactNode
 }) {
-  const pathname = usePathname()
-
-  const handleClick = (
-    e: React.MouseEvent<HTMLAnchorElement>
-  ) => {
-    if (!href) return
-
-    const isHash =
-      href.startsWith('/#') || href.startsWith('#')
-
-    if (isHash) {
-      const targetPath = href.startsWith('/#')
-        ? '/'
-        : pathname
-
-      const hash = href.split('#')[1]
-
-      if (pathname === targetPath) {
-        e.preventDefault()
-
-        const lenis = (window as any).__lenis
-        const element = hash
-          ? document.getElementById(hash)
-          : document.documentElement
-
-        if (lenis) {
-          lenis.scrollTo(element || 0, { duration: 1.2 })
-        } else if (element) {
-          element.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-          })
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }
-      }
-    }
-  }
-
   return (
     <Link
       href={href}
-      onClick={handleClick}
       className="
-        magnet
-        nav-link
-        rounded-full
-        px-3.5 py-2.5
-        text-[14px]
-        font-medium
-        text-white
+        rounded-full px-3.5 py-2.5
+        text-[13px] font-semibold text-[#34494B]
         transition-all duration-300
-        hover:bg-white/15
-        hover:text-white
+        hover:bg-[#EAF7F6]
+        hover:text-[#087F7B]
       "
     >
       {children}

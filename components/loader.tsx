@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -13,7 +14,10 @@ export function Loader() {
     const el = root.current
     if (!el) return
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
     document.documentElement.setAttribute('data-loading', 'true')
 
     const finish = () => {
@@ -28,8 +32,12 @@ export function Loader() {
     }
 
     const state = { p: 0 }
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: finish })
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.inOut' },
+        onComplete: finish,
+      })
 
       // Count 0 → 100 + bar fill
       tl.to(state, {
@@ -38,22 +46,77 @@ export function Loader() {
         ease: 'power2.inOut',
         onUpdate: () => setCount(Math.round(state.p)),
       })
-      tl.to('.loader-bar-fill', { scaleX: 1, duration: 2.1, ease: 'power2.inOut' }, 0)
 
-      // Fade out TF mark + count
-      tl.to('.loader-mark', { y: -14, opacity: 0, duration: 0.5, ease: 'power2.in' }, '-=0.15')
-      tl.to('.loader-count-text', { y: -14, opacity: 0, duration: 0.5, ease: 'power2.in' }, '<')
-      tl.to('.loader-bar-wrap', { opacity: 0, duration: 0.4 }, '<0.1')
+      tl.to(
+        '.loader-bar-fill',
+        {
+          scaleX: 1,
+          duration: 2.1,
+          ease: 'power2.inOut',
+        },
+        0
+      )
 
-      // ── Ochi SVG curve wipe (exact same as "website") ──
-      tl.to('.loader-content', { y: -50, opacity: 0, duration: 0.6, ease: 'power3.inOut' }, '<0.2')
+      // Fade out logo + count
+      tl.to(
+        '.loader-mark',
+        {
+          y: -14,
+          opacity: 0,
+          duration: 0.5,
+          ease: 'power2.in',
+        },
+        '-=0.15'
+      )
+
+      tl.to(
+        '.loader-count-text',
+        {
+          y: -14,
+          opacity: 0,
+          duration: 0.5,
+          ease: 'power2.in',
+        },
+        '<'
+      )
+
+      tl.to(
+        '.loader-bar-wrap',
+        {
+          opacity: 0,
+          duration: 0.4,
+        },
+        '<0.1'
+      )
+
+      // Original SVG curve wipe
+      tl.to(
+        '.loader-content',
+        {
+          y: -50,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power3.inOut',
+        },
+        '<0.2'
+      )
+
+      tl.to(
+        '#ochi-curve',
+        {
+          attr: {
+            d: 'M 0 0 L 100 0 L 100 50 Q 50 0 0 50 Z',
+          },
+          duration: 0.5,
+          ease: 'power2.in',
+        },
+        '<'
+      )
+
       tl.to('#ochi-curve', {
-        attr: { d: 'M 0 0 L 100 0 L 100 50 Q 50 0 0 50 Z' },
-        duration: 0.5,
-        ease: 'power2.in',
-      }, '<')
-      tl.to('#ochi-curve', {
-        attr: { d: 'M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z' },
+        attr: {
+          d: 'M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z',
+        },
         duration: 0.5,
         ease: 'power2.out',
       })
@@ -70,20 +133,20 @@ export function Loader() {
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-transparent pointer-events-none"
       aria-hidden="true"
     >
-      {/* ── SVG background — black fill + Ochi curve wipe on exit ── */}
+      {/* Deep navy SVG background */}
       <svg
-        className="absolute inset-0 h-full w-full pointer-events-auto z-0"
+        className="absolute inset-0 z-0 h-full w-full pointer-events-auto"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
         <defs>
-          {/* Solid black with a coral bloom at the centre */}
           <radialGradient id="loaderBg" cx="50%" cy="50%" r="70%">
-            <stop offset="0%"  stopColor="#2a0d08" />
-            <stop offset="55%" stopColor="#140604" />
-            <stop offset="100%" stopColor="#0a0a0a" />
+            <stop offset="0%" stopColor="#0A4548" />
+            <stop offset="55%" stopColor="#07262B" />
+            <stop offset="100%" stopColor="#041B20" />
           </radialGradient>
         </defs>
+
         <path
           id="ochi-curve"
           d="M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"
@@ -91,19 +154,20 @@ export function Loader() {
         />
       </svg>
 
-      {/* Coral ambient glows */}
+      {/* Teal ambient glows */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'radial-gradient(ellipse 55% 50% at 75% 12%, rgba(249,92,75,0.25) 0%, transparent 70%)',
+            'radial-gradient(ellipse 55% 50% at 75% 12%, rgba(54,203,200,0.20) 0%, transparent 70%)',
         }}
       />
+
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'radial-gradient(ellipse 45% 40% at 15% 88%, rgba(249,92,75,0.13) 0%, transparent 70%)',
+            'radial-gradient(ellipse 45% 40% at 15% 88%, rgba(10,124,121,0.20) 0%, transparent 70%)',
         }}
       />
 
@@ -114,26 +178,27 @@ export function Loader() {
         <div className="pointer-events-none absolute inset-0 flex select-none items-center justify-center">
           <span
             className="loader-count-text font-sans font-black leading-none"
-            style={{ fontSize: '28vw', color: 'rgba(249,92,75,0.08)' }}
+            style={{
+              fontSize: '28vw',
+              color: 'rgba(54,203,200,0.08)',
+            }}
           >
             {count}
           </span>
         </div>
 
-        {/* TF badge + wordmark */}
-        <div className="loader-mark flex items-center gap-3 z-10">
-          <span
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold tracking-tight shadow-lg"
-            style={{ backgroundColor: '#F95C4B', color: '#fff' }}
-          >
+        {/* Logo + wordmark */}
+        <div className="loader-mark relative z-10 flex items-center gap-3">
+          <span className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#36CBC8]/30 bg-[#0A7C79]/20 shadow-[0_0_25px_rgba(54,203,200,0.12)]">
             <Image
-              src="/Nexatech.png"
+              src="/Logo.png"
               alt="NexaTech Networks logo"
               fill
-              className="object-contain"
+              className="object-contain p-1"
               priority
             />
           </span>
+
           <span className="font-sans text-xl font-semibold tracking-wide text-white">
             NEXATECH NETWORKS
           </span>
@@ -143,28 +208,36 @@ export function Loader() {
         <div className="loader-bar-wrap z-10 flex w-[min(80vw,380px)] flex-col gap-2.5">
           <div
             className="loader-bar-track h-[2px] w-full overflow-hidden rounded-full"
-            style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
+            style={{
+              backgroundColor: 'rgba(255,255,255,0.12)',
+            }}
           >
             <div
               className="loader-bar-fill h-full w-full origin-left rounded-full"
               style={{
                 transform: 'scaleX(0)',
-                background: 'linear-gradient(to right, #F95C4B, #ff8a78)',
-                boxShadow: '0 0 10px rgba(249,92,75,0.65)',
+                background: 'linear-gradient(to right, #0A7C79, #36CBC8, #65DCD7)',
+                boxShadow: '0 0 12px rgba(54,203,200,0.55)',
               }}
             />
           </div>
+
           <div
             className="flex items-center justify-between text-[10px] uppercase tracking-[0.3em]"
-            style={{ color: 'rgba(255,255,255,0.35)' }}
+            style={{
+              color: 'rgba(255,255,255,0.45)',
+            }}
           >
             <span>Loading</span>
-            <span className="loader-count-text font-semibold" style={{ color: '#F95C4B' }}>
+
+            <span
+              className="loader-count-text font-semibold"
+              style={{ color: '#36CBC8' }}
+            >
               {count}%
             </span>
           </div>
         </div>
-
       </div>
     </div>
   )

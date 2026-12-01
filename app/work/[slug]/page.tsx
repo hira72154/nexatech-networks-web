@@ -4,7 +4,7 @@ import { projects, getProject } from '@/lib/projects'
 import { CaseStudy } from '@/components/case-study'
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
+  return projects.filter((p) => !p.externalOnly).map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({
@@ -28,11 +28,12 @@ export default async function ProjectPage({
 }) {
   const { slug } = await params
   const project = getProject(slug)
-  if (!project) notFound()
+  if (!project || project.externalOnly) notFound()
 
-  const idx = projects.findIndex((p) => p.slug === slug)
-  const prev = projects[(idx - 1 + projects.length) % projects.length]
-  const next = projects[(idx + 1) % projects.length]
+  const caseStudies = projects.filter((p) => !p.externalOnly)
+  const idx = caseStudies.findIndex((p) => p.slug === slug)
+  const prev = caseStudies[(idx - 1 + caseStudies.length) % caseStudies.length]
+  const next = caseStudies[(idx + 1) % caseStudies.length]
 
   return <CaseStudy project={project} prev={prev} next={next} />
 }

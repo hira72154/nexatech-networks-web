@@ -80,16 +80,12 @@ type TeamMember = {
 
 const teamMembers: TeamMember[] = [
   {
-    name: 'Usama Nadeem',
-    role: 'Senior Python / AI Engineer | Full Stack Software Engineer',
-    secondaryLine: 'Python · FastAPI · Django · AI Agents · RAG · LangChain · LangGraph · PostgreSQL · pgvector · AWS',
-    location: 'Lahore, Pakistan (Open to Remote)',
-    experience: '5+ years',
-    email: 'usamanadeem0786@gmail.com',
-    phone: '+92 307 7021816',
-    socials: {
-      linkedin: 'https://www.linkedin.com/in/usamanadeem0786',
-    },
+    name: 'Muhammad Zaeem Nadeem',
+    role: 'Founder',
+    image: '/team/muhammad-zaeem-nadeem.jpg',
+    objectPosition: '50% 22%',
+    secondaryLine: 'E-commerce, Shopify, Social Media, Marketing',
+    socials: { noLinkedin: true },
   },
 ]
 
@@ -214,7 +210,7 @@ export function ManagementTeam() {
           </div>
 
           <p className="max-w-[340px] text-[13px] leading-[1.6] text-black/50 md:pb-1">
-            Deep domain engineering in Python, AI Automation, RAG pipelines, and full-stack software architecture.
+            E-commerce, Shopify, social media and marketing expertise for growing brands.
           </p>
         </div>
 
@@ -231,7 +227,7 @@ export function ManagementTeam() {
                   ref={(el) => {
                     cardsRef.current[index] = el
                   }}
-                  className="group relative overflow-hidden rounded-[24px] border border-black/10 bg-white/75 p-8 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.1)] transition-all duration-500 hover:border-[var(--color-coral)] hover:shadow-[0_20px_50px_-20px_rgba(249,92,75,0.3)] md:p-10"
+                  className="group relative overflow-hidden rounded-[24px] border border-black/10 bg-white/75 p-8 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.1)] transition-all duration-500 hover:border-[var(--color-coral)] hover:shadow-[0_20px_50px_-20px_rgba(10,124,121,0.3)] md:p-10"
                 >
                   <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
                     <div className="space-y-3">
@@ -333,27 +329,34 @@ export function ManagementTeam() {
                 ref={(el) => {
                   cardsRef.current[index] = el
                 }}
-                className="team-card group relative cursor-pointer overflow-hidden rounded-[18px] border border-black/[0.09] bg-white/55 transition-all duration-500 hover:border-[var(--color-coral)] hover:bg-[var(--color-coral)]"
+                className="team-card flex items-center gap-4 rounded-2xl border border-[#DDECEB] bg-white p-4 shadow-[0_10px_32px_rgba(16,43,45,0.06)] sm:gap-5 sm:p-5"
               >
-                <div className="relative mx-[7px] mt-[7px] aspect-[1.18/1] overflow-hidden rounded-[13px] bg-[var(--color-stone)]">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[var(--color-stone)] sm:h-24 sm:w-24">
                   {member.image && (
                     <Image
                       src={member.image}
                       alt={member.name}
                       fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
-                      className="team-image object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
+                      sizes="96px"
+                      className="object-cover"
                       style={{ objectPosition: member.objectPosition || '50% 50%' }}
                     />
                   )}
                 </div>
-                <div className="p-4">
-                  <h3 className="font-sans text-[15px] font-semibold leading-[1.2] text-black">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#087F7B]">{member.role}</p>
+                  <h3 className="mt-1 font-sans text-lg font-semibold leading-snug text-[#172B2D] sm:text-xl">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-[11px] font-medium text-black/50">
-                    {member.role}
-                  </p>
+                  {member.secondaryLine && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {member.secondaryLine.split(',').map((expertise) => (
+                        <span key={expertise} className="rounded-full bg-[#EAF7F6] px-2.5 py-1 text-[10px] font-semibold text-[#087F7B] sm:text-xs">
+                          {expertise.trim()}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )

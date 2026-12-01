@@ -25,7 +25,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
           className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] transition-colors"
           style={{ color: 'var(--color-muted)' }}
         >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" style={{ color: 'var(--color-coral)' }} /> 
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" style={{ color: 'var(--color-coral)' }} />
           <span className="group-hover:text-black transition-colors">Back to Services</span>
         </Link>
       </div>
@@ -36,7 +36,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
         <div
           className="pointer-events-none absolute right-[-10%] top-0 h-[60vh] w-[60vw] opacity-15"
           style={{
-            background: 'radial-gradient(circle at 70% 30%, rgba(249,92,75,0.8) 0%, transparent 60%)',
+            background: 'radial-gradient(circle at 70% 30%, rgba(10,124,121,0.8) 0%, transparent 60%)',
             filter: 'blur(50px)',
           }}
         />
@@ -44,11 +44,11 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
         <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex items-center gap-3">
             <span
-              className="font-mono text-xs font-bold tracking-[0.25em] uppercase px-4 py-1.5 rounded-full border transition-all duration-300 hover:bg-[#F95C4B] hover:text-white"
+              className="font-mono text-xs font-bold tracking-[0.25em] uppercase px-4 py-1.5 rounded-full border transition-all duration-300 hover:bg-[#0A7C79] hover:text-white"
               style={{
-                borderColor: 'rgba(249,92,75,0.4)',
+                borderColor: 'rgba(10,124,121,0.4)',
                 color: 'var(--color-coral)',
-                backgroundColor: 'rgba(249,92,75,0.05)',
+                backgroundColor: 'rgba(10,124,121,0.05)',
                 cursor: 'default'
               }}
             >
@@ -102,12 +102,12 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
       <section id="sub-services" className="relative py-20 md:py-32 overflow-hidden" style={{ backgroundColor: '#000000' }}>
         {/* Subtle grid and noise for premium feel */}
         <div className="grid-lines absolute inset-0 opacity-[0.03]" />
-        
+
         {/* Ambient glow in dark mode */}
         <div
           className="pointer-events-none absolute left-[-10%] bottom-0 h-[70vh] w-[50vw] opacity-20"
           style={{
-            background: 'radial-gradient(circle at 30% 70%, rgba(249,92,75,0.6) 0%, transparent 60%)',
+            background: 'radial-gradient(circle at 30% 70%, rgba(10,124,121,0.6) 0%, transparent 60%)',
             filter: 'blur(60px)',
           }}
         />
@@ -123,7 +123,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
               </h2>
             </div>
             <div className="flex items-center gap-2 text-white/40 font-mono text-sm">
-              <Sparkles className="h-4 w-4 text-[#F95C4B]" /> {service.subCards.length} Sub-Services Available
+              <Sparkles className="h-4 w-4 text-[#0A7C79]" /> {service.subCards.length} Sub-Services Available
             </div>
           </div>
 
@@ -131,19 +131,19 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
             {service.subCards.map((sub, idx) => (
               <div
                 key={sub.title}
-                className="cglass-panel group flex flex-col justify-between rounded-[2rem] p-8 md:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(249,92,75,0.15)]"
+                className="cglass-panel group flex flex-col justify-between rounded-[2rem] p-8 md:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(10,124,121,0.15)]"
               >
                 <div>
                   <div className="flex items-center justify-between pb-6 border-b border-white/10">
-                    <span className="font-mono text-sm font-bold text-[#F95C4B]">
+                    <span className="font-mono text-sm font-bold text-[#0A7C79]">
                       0{idx + 1}
                     </span>
-                    <div className="h-8 w-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 transition-transform duration-500 group-hover:rotate-12 group-hover:border-[#F95C4B]/50">
-                      <Sparkles className="h-4 w-4 text-white/40 group-hover:text-[#F95C4B]" />
+                    <div className="h-8 w-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 transition-transform duration-500 group-hover:rotate-12 group-hover:border-[#0A7C79]/50">
+                      <Sparkles className="h-4 w-4 text-white/40 group-hover:text-[#0A7C79]" />
                     </div>
                   </div>
 
-                  <h3 className="mt-8 font-sans text-2xl font-medium text-white transition-colors group-hover:text-[#F95C4B]">
+                  <h3 className="mt-8 font-sans text-2xl font-medium text-white transition-colors group-hover:text-[#0A7C79]">
                     {sub.title}
                   </h3>
 
@@ -156,7 +156,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-4">Includes:</p>
                     {sub.includes.map((inc) => (
                       <div key={inc} className="flex items-start gap-3 group/inc">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#F95C4B] opacity-70 transition-opacity group-hover/inc:opacity-100" />
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#0A7C79] opacity-70 transition-opacity group-hover/inc:opacity-100" />
                         <span className="text-sm leading-snug text-white/80 transition-colors group-hover/inc:text-white">
                           {inc}
                         </span>
@@ -188,7 +188,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                 {sub.bestFor && (
                   <div className="mt-10 pt-5 border-t border-dashed border-white/10">
                     <p className="text-xs font-medium text-white/50 leading-relaxed">
-                      <span className="font-bold text-[#F95C4B] tracking-wide uppercase mr-2">Best for:</span> 
+                      <span className="font-bold text-[#0A7C79] tracking-wide uppercase mr-2">Best for:</span>
                       <span className="italic text-white/70">{sub.bestFor}</span>
                     </p>
                   </div>
@@ -203,11 +203,11 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
       {service.techStack && service.techStack.length > 0 && (
         <section className="py-20 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--color-stone)' }}>
           <div className="grid-lines absolute inset-0 opacity-20" />
-          
+
           <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
             <div className="mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] transition-all hover:bg-white" 
-                   style={{ borderColor: 'rgba(249,92,75,0.4)', color: 'var(--color-coral)', backgroundColor: 'rgba(255,255,255,0.4)' }}>
+              <div className="inline-flex items-center gap-2 rounded-full border px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] transition-all hover:bg-white"
+                   style={{ borderColor: 'rgba(10,124,121,0.4)', color: 'var(--color-coral)', backgroundColor: 'rgba(255,255,255,0.4)' }}>
                 <Cpu className="h-4 w-4" /> Technical Architecture
               </div>
               <h2 className="mt-8 font-sans text-4xl font-light md:text-5xl" style={{ color: 'var(--color-black)' }}>
@@ -225,7 +225,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                   className="glass-white group rounded-[2rem] p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
                 >
                   <div className="mb-5 inline-flex items-center justify-center rounded-full bg-black/5 px-4 py-1.5">
-                    <span className="font-mono text-[10px] font-bold text-[#F95C4B] tracking-widest uppercase">
+                    <span className="font-mono text-[10px] font-bold text-[#0A7C79] tracking-widest uppercase">
                       {tech.category}
                     </span>
                   </div>

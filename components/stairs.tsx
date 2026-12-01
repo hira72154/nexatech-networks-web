@@ -76,9 +76,9 @@ const Stairs = (props: { children: React.ReactNode }) => {
       >
         <div className="flex h-full w-full">
           <div className="stair h-full w-1/5" style={{ backgroundColor: 'var(--color-coral)' }} />
-          <div className="stair h-full w-1/5" style={{ backgroundColor: '#f96d5d' }} />
+          <div className="stair h-full w-1/5" style={{ backgroundColor: 'var(--color-brand-dark)' }} />
           <div className="stair h-full w-1/5" style={{ backgroundColor: 'var(--color-coral)' }} />
-          <div className="stair h-full w-1/5" style={{ backgroundColor: '#f96d5d' }} />
+          <div className="stair h-full w-1/5" style={{ backgroundColor: 'var(--color-brand-dark)' }} />
           <div className="stair h-full w-1/5" style={{ backgroundColor: 'var(--color-coral)' }} />
         </div>
       </div>

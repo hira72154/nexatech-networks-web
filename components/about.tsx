@@ -62,17 +62,24 @@ export function About() {
               </p>
             </Reveal>
 
-            {/* Image to fill space */}
-            <Reveal className="mt-12 hidden h-[400px] w-full overflow-hidden rounded-3xl lg:block relative">
-              <img 
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" 
-                alt="Team collaboration" 
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            {/* Founder profile */}
+            <Reveal className="mt-10 flex w-full items-center gap-4 rounded-2xl border border-[#DDECEB] bg-white/80 p-4 shadow-[0_10px_32px_rgba(16,43,45,0.06)] sm:gap-5 sm:p-5">
+              <img
+                src="/team/muhammad-zaeem-nadeem.jpg"
+                alt="Muhammad Zaeem Nadeem"
+                className="h-20 w-20 shrink-0 rounded-xl object-cover object-[center_22%] sm:h-24 sm:w-24"
               />
-              <div
-                className="absolute inset-0 mix-blend-overlay opacity-20"
-                style={{ backgroundColor: 'var(--color-coral)' }}
-              />
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#087F7B]">Founder</p>
+                <h3 className="mt-1 font-sans text-lg font-semibold leading-snug text-[#172B2D] sm:text-xl">Muhammad Zaeem Nadeem</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {['E-commerce', 'Shopify', 'Social Media', 'Marketing'].map((expertise) => (
+                    <span key={expertise} className="rounded-full bg-[#EAF7F6] px-2.5 py-1 text-[10px] font-semibold text-[#087F7B] sm:text-xs">
+                      {expertise}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </Reveal>
           </div>
 
