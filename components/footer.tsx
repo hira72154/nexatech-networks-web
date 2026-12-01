@@ -117,21 +117,21 @@ export function Footer() {
           <FooterCol title="Get In Touch">
 
             <a
-              href="mailto:info@NexaTechnetworks.com"
+              href="mailto:info@nexatechnetworks.com"
               className="footer-link flex items-start gap-3"
             >
               <Mail size={17} className="mt-1 shrink-0 text-[#27C6C2]" />
               <span className="break-all">
-                info@NexaTechnetworks.com
+                info@nexatechnetworks.com
               </span>
             </a>
 
             <a
-              href="tel:+921234567890"
+              href="tel:+923256851221"
               className="footer-link flex items-start gap-3"
             >
               <Phone size={17} className="mt-1 shrink-0 text-[#27C6C2]" />
-              <span>+92 (123) 456-7890</span>
+              <span>03256851221</span>
             </a>
 
             <div className="flex items-start gap-3 text-sm leading-6 text-white/55">
